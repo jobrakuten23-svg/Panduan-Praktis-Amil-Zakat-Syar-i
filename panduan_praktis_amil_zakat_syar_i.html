@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panduan Praktis Amil Zakat Syar'i — UPZIS Ranting NU Desa Watugede</title>
+  <!-- Memuat Tailwind CSS untuk tata letak responsif dan utilitas modern -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Memuat font Inter dari Google Fonts dengan fallback sistem -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            emerald: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            amber: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Pengaturan dasar tipografi dan latar belakang halus */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Pola geometris halus bernuansa hijau zamrud dan emas */
+    .hero-pattern {
+      background: linear-gradient(135deg, #064e3b 0%, #065f46 52%, #047857 100%);
+      position: relative;
+    }
+
+    .hero-pattern::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(251, 191, 36, 0.14) 1.25px, transparent 1.25px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+
+    /* Gaya khusus untuk mode cetak (Print / Ekspor PDF A4) */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 14mm 16mm 14mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10pt;
+        line-height: 1.4;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-only-header {
+        display: block !important;
+        border-bottom: 2px solid #065f46;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+
+      .tab-panel {
+        display: block !important;
+      }
+
+      .print-section-break {
+        break-before: page;
+        page-break-before: always;
+      }
+
+      .card-shadow, .shadow-sm, .shadow-md, .shadow-lg {
+        box-shadow: none !important;
+      }
+
+      table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 9pt !important;
+      }
+
+      th, td {
+        border: 1px solid #475569 !important;
+        padding: 5px 7px !important;
+      }
+
+      input, select, textarea {
+        border: 1px solid #94a3b8 !important;
+        background: #ffffff !important;
+      }
+    }
+
+    .print-only-header {
+      display: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-emerald-900">
+
+  <!-- Banner Notifikasi / Pesan Interaktif (Pengganti alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 no-print" aria-live="polite"></div>
+
+  <!-- Modal Konfirmasi Hapus Kustom (Pengganti confirm) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 border border-slate-200 shadow-xl">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 font-bold text-lg">!</div>
+        <div>
+          <h3 id="confirm-modal-title" class="text-base font-bold text-slate-900">Konfirmasi Tindakan</h3>
+          <p id="confirm-modal-message" class="mt-1 text-sm text-slate-600 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="mt-6 flex items-center justify-end gap-3">
+        <button id="confirm-cancel-btn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition cursor-pointer">
+          Batal
+        </button>
+        <button id="confirm-ok-btn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-800 text-white text-sm font-semibold hover:bg-emerald-900 transition cursor-pointer">
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Cetak Khusus Mode Print A4 -->
+  <div class="print-only-header">
+    <div class="flex justify-between items-center">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-800">UPZIS Ranting NU Desa Watugede — Madrasah Amil Syar'i</p>
+        <h1 class="text-lg font-extrabold text-slate-900">Panduan Praktis Amil Zakat Syar'i: Fikih Masharifuz Zakah &amp; Teknik Survei Mustahik</h1>
+      </div>
+      <div class="text-right text-xs text-slate-600">
+        <p><strong>Pemateri:</strong> Dr. KH. Muh. Kholison, M.Pd. &amp; Ustaz Qodir</p>
+        <p><strong>Dirangkum oleh:</strong> Domet, S.Pd.I</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bagian Sampul / Hero Header -->
+  <header class="hero-pattern text-white border-b-4 border-amber-500 no-print">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="space-y-3 max-w-4xl">
+          <div class="inline-flex flex-wrap items-center gap-2 bg-emerald-900/70 border border-amber-400/50 rounded-full px-3.5 py-1 text-xs font-semibold text-amber-300">
+            <span>Madrasah Amil Ranting NU Watugede</span>
+            <span aria-hidden="true">•</span>
+            <span>UPZIS Ranting NU Desa Watugede</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight text-white">
+            Panduan Praktis Amil Zakat Syar'i:
+            <span class="block text-amber-300 mt-1 text-xl sm:text-2xl lg:text-3xl font-bold">
+              Fikih Masharifuz Zakah &amp; Teknik Survei Mustahik
+            </span>
+          </h1>
+
+          <div class="pt-1 flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-1.5 text-sm text-emerald-50">
+            <p><span class="text-amber-300 font-semibold">Narasumber:</span> Dr. KH. Muh. Kholison, M.Pd. &amp; Ustaz Qodir</p>
+            <p><span class="text-amber-300 font-semibold">Dirangkum oleh:</span> <strong class="text-white font-bold">Domet, S.Pd.I</strong></p>
+          </div>
+        </div>
+
+        <!-- Tombol Aksi Cepat (Cetak A4 & Ekspor CSV) -->
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <button
+            id="btn-export-csv-top"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+            </svg>
+            <span>Ekspor CSV</span>
+          </button>
+
+          <button
+            id="btn-print-a4"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-amber-300/60 text-white font-semibold text-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+            </svg>
+            <span>Cetak / Print A4</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigasi Tab Utama -->
+  <nav class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-xs no-print" aria-label="Navigasi Modul Utama">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-2 gap-2">
+        <div role="tablist" aria-label="Pilihan Fitur Aplikasi" class="grid grid-cols-1 sm:grid-cols-3 gap-2 w-full">
+          <button
+            id="tab-btn-fikih"
+            role="tab"
+            type="button"
+            aria-selected="true"
+            aria-controls="panel-fikih"
+            data-tab="fikih"
+            class="tab-btn flex items-center justify-center sm:justify-start gap-2.5 px-4 py-3 rounded-xl text-sm font-bold bg-emerald-800 text-white shadow-xs transition cursor-pointer"
+          >
+            <span class="w-6 h-6 rounded-lg bg-amber-400 text-emerald-950 flex items-center justify-center text-xs font-extrabold shrink-0">1</span>
+            <span class="truncate">Modul Fikih 8 Asnaf &amp; Sa'i</span>
+          </button>
+
+          <button
+            id="tab-btn-kalkulator"
+            role="tab"
+            type="button"
+            aria-selected="false"
+            aria-controls="panel-kalkulator"
+            data-tab="kalkulator"
+            class="tab-btn flex items-center justify-center sm:justify-start gap-2.5 px-4 py-3 rounded-xl text-sm font-semibold bg-emerald-50 text-emerald-900 hover:bg-emerald-100 border border-emerald-200/70 transition cursor-pointer"
+          >
+            <span class="w-6 h-6 rounded-lg bg-emerald-800 text-amber-300 flex items-center justify-center text-xs font-extrabold shrink-0">2</span>
+            <span class="truncate">Kalkulator Survei 4 Pilar</span>
+          </button>
+
+          <button
+            id="tab-btn-rekap"
+            role="tab"
+            type="button"
+            aria-selected="false"
+            aria-controls="panel-rekap"
+            data-tab="rekap"
+            class="tab-btn flex items-center justify-center sm:justify-start gap-2.5 px-4 py-3 rounded-xl text-sm font-semibold bg-emerald-50 text-emerald-900 hover:bg-emerald-100 border border-emerald-200/70 transition cursor-pointer"
+          >
+            <span class="w-6 h-6 rounded-lg bg-emerald-800 text-amber-300 flex items-center justify-center text-xs font-extrabold shrink-0">3</span>
+            <span class="truncate">Rekapitulasi Mustahik (<span id="nav-rekap-count">0</span>)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- ===================================================================== -->
+    <!-- FITUR 1: MODUL RINGKASAN & FIKIH 8 ASNAF                              -->
+    <!-- ===================================================================== -->
+    <section id="panel-fikih" role="tabpanel" aria-labelledby="tab-btn-fikih" class="tab-panel space-y-6">
+
+      <!-- Ringkasan Eksekutif & Ayat Landasan -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs space-y-5">
+        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300">
+              Landasan Syariat &amp; Kelembagaan Amil
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-emerald-900 mt-2">
+              Ringkasan Kajian Fikih Masharifuz Zakah &amp; Prinsip Kerja <em>Sa'i</em>
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Merujuk pada kajian <strong>Dr. KH. Muh. Kholison, M.Pd.</strong> (kitab <em>Al-Mu'tamad</em> mazhab Syafi'i) dan praktik teknis survei <strong>Ustaz Qodir</strong> (Masjid Al-Furqon), dirangkum oleh <strong>Domet, S.Pd.I</strong> untuk <strong>UPZIS Ranting NU Desa Watugede</strong>.
+            </p>
+          </div>
+
+          <!-- Filter Asnaf Cepat -->
+          <div class="w-full md:w-64 shrink-0 no-print">
+            <label for="asnaf-filter" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+              Filter / Sorot Golongan Asnaf
+            </label>
+            <select
+              id="asnaf-filter"
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-emerald-700 focus:bg-white focus:outline-none"
+            >
+              <option value="all">Tampilkan Semua (8 Asnaf)</option>
+              <option value="li">Kelompok "Li" (Hak Milik Penuh)</option>
+              <option value="fi">Kelompok "Fi" (Kondisional / Kebutuhan)</option>
+              <option value="fakir">1. Fakir</option>
+              <option value="miskin">2. Miskin</option>
+              <option value="amil">3. Amil (Ujrah Mitsil)</option>
+              <option value="mualaf">4. Mualaf</option>
+              <option value="riqab">5. Riqab</option>
+              <option value="gharim">6. Gharim</option>
+              <option value="fisabilillah">7. Fisabilillah</option>
+              <option value="ibnu-sabil">8. Ibnu Sabil</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Kutipan QS. At-Taubah Ayat 60 -->
+        <div class="rounded-2xl bg-amber-50/90 border border-amber-300 p-4 sm:p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800">
+              QS. At-Taubah [9]: 60 — Delapan Golongan Penerima Zakat
+            </span>
+            <span class="text-xs font-semibold text-emerald-900 bg-emerald-100 px-2.5 py-0.5 rounded-full self-start sm:self-auto">
+              Rujukan Utama: Fikih Syafi'i
+            </span>
+          </div>
+          <p class="text-sm sm:text-base text-slate-800 italic leading-relaxed">
+            "Sesungguhnya zakat-zakat itu, hanyalah untuk orang-orang fakir, orang-orang miskin, pengurus-pengurus zakat, para mu'allaf yang dibujuk hatinya, untuk (memerdekakan) budak, orang-orang yang berhutang, untuk jalan Allah dan untuk mereka yang sedang dalam perjalanan, sebagai suatu ketetapan yang diwajibkan Allah, dan Allah Maha Mengetahui lagi Maha Bijaksana."
+          </p>
+        </div>
+
+        <!-- Kaidah Perbedaan Huruf Li vs Fi & Prinsip Sa'i -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 sm:p-5 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-emerald-900 text-base">Huruf <em>Li</em> (Hak Milik Penuh)</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-800 text-amber-300">Lil Milki</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Berlaku pada <strong>Fakir, Miskin, Amil, dan Mualaf</strong>. Harta zakat menjadi hak milik mutlak penerima sehingga bebas dimanfaatkan dan tidak perlu dikembalikan meskipun kondisi ekonomi penerima membaik setelahnya.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-amber-300 bg-amber-50/60 p-4 sm:p-5 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-amber-900 text-base">Huruf <em>Fi</em> (Kondisional)</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-600 text-white">Bersyarat</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Berlaku pada <strong>Riqab, Gharim, Fisabilillah, dan Ibnu Sabil</strong>. Zakat diberikan sebatas kebutuhan untuk menyelesaikan hajat tertentu (misalnya melunasi utang atau bekal perjalanan). Jika ada sisa atau batal digunakan, dikembalikan ke kas zakat.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-emerald-800/20 bg-white p-4 sm:p-5 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-emerald-900 text-base">Prinsip Kerja <em>Sa'i</em></h3>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Jemput Bola</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Amil syar'i bekerja aktif menjemput bola (<em>sa'i</em>) melalui dua bidang: <strong>Idaratut Tahsil</strong> (menghimpun &amp; mendata muzaki) dan <strong>Idaratut Tauzi'</strong> (menyurvei &amp; menyalurkan kepada mustahik secara objektif).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid Kartu 8 Golongan Asnaf -->
+      <div id="asnaf-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- 1. Fakir -->
+        <article data-asnaf-id="fakir" data-asnaf-group="li" class="asnaf-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col justify-between transition">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Asnaf Ke-1 • Huruf "Li"</span>
+                <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">Fakir</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 shrink-0">
+                Hak Milik • Rasio &lt; 50%
+              </span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Orang yang tidak memiliki harta maupun pekerjaan layak, atau memiliki penghasilan tetapi tidak mampu mencukupi separuh kebutuhan pokok keluarganya (misalnya butuh 10, hanya terpenuhi 2–3).
+            </p>
+            <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-5">
+              <li><strong>Penuntut Ilmu &amp; Pengajar Syariat:</strong> Santri atau pengajar agama yang waktunya tersita penuh untuk ilmu sehingga tidak sempat bekerja mencari nafkah dapat masuk kategori ini.</li>
+              <li><strong>Pembeda Ibadah Sunah:</strong> Orang yang sengaja meninggalkan pekerjaan hanya untuk menyibukkan diri pada ibadah sunah pribadi tidak tergolong fakir yang berhak menerima zakat.</li>
+              <li><strong>Target Pengentasan:</strong> Idealnya dibantu hingga mampu mencukupi kebutuhan pokoknya secara layak (atau diberi modal/alat kerja produktif).</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 2. Miskin -->
+        <article data-asnaf-id="miskin" data-asnaf-group="li" class="asnaf-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col justify-between transition">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Asnaf Ke-2 • Huruf "Li"</span>
+                <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">Miskin</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 shrink-0">
+                Hak Milik • Rasio ≥ 50% (Defisit)
+              </span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Orang yang memiliki harta atau pekerjaan layak, namun penghasilannya tetap belum mencukupi kebutuhan pokok harian secara utuh (misalnya butuh 10, baru terpenuhi 7–8, sehingga masih defisit).
+            </p>
+            <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-5">
+              <li><strong>Aset Kerja Bukan Penghalang Mutlak:</strong> Kepemilikan motor, mobil (seperti kendaraan untuk bekerja/ojek daring), atau rumah tinggal sederhana tidak otomatis menggugurkan status miskin jika kebutuhan pokok bulanan masih defisit.</li>
+              <li><strong>Penilaian Tanggungan Keluarga:</strong> Dihitung berdasarkan seluruh tanggungan nafkah dalam satu rumah tangga.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 3. Amil -->
+        <article data-asnaf-id="amil" data-asnaf-group="li" class="asnaf-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col justify-between transition">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Asnaf Ke-3 • Huruf "Li"</span>
+                <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">Amil Zakat</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 shrink-0">
+                Ujrah Mitsil (Non-Persentase)
+              </span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Petugas resmi yang ditunjuk/diangkat oleh otoritas yang sah (seperti UPZIS Ranting NU) untuk mengelola penghimpunan (<em>tahsil</em>), pendataan, survei, pencatatan, dan pendistribusian (<em>tauzi'</em>) zakat.
+            </p>
+            <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-5">
+              <li><strong>Ujrah Mitsil (Bukan Sistem Persentase):</strong> Bagian amil dalam fikih Syafi'i didasarkan pada <em>ujrah mitsil</em> (upah sepadan dengan beban kerja, durasi bertugas, dan standar kelayakan setempat), <strong>bukan</strong> jatah persentase kaku seperti 10% atau 20% dari total zakat.</li>
+              <li><strong>Wajib Bekerja Aktif:</strong> Pengurus yang tidak ikut bekerja nyata tidak berhak menerima bagian amil. Relawan spontan non-resmi (<em>a'wan</em>) dapat diberi imbalan wajar atas jasanya.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 4. Mualaf -->
+        <article data-asnaf-id="mualaf" data-asnaf-group="li" class="asnaf-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col justify-between transition">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Asnaf Ke-4 • Huruf "Li"</span>
+                <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">Mualaf</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 shrink-0">
+                Hak Milik Penuh
+              </span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Orang yang baru memeluk agama Islam dan perlu dikuatkan hatinya serta dibina keimanannya agar tetap istikamah dalam menjalankan syariat Islam di tengah lingkungan sosialnya.
+            </p>
+            <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-5">
+              <li><strong>Penguatan Keimanan &amp; Kemandirian:</strong> Bantuan dapat berupa kebutuhan pokok maupun dukungan ekonomi agar mualaf tidak mengalami tekanan sosial/ekonomi.</li>
+              <li><strong>Pendekatan Syar'i:</strong> Disalurkan secara bijak sesuai arahan pengurus dan pembimbing keagamaan setempat.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 5. Riqab -->
+        <article data-asnaf-id="riqab" data-asnaf-group="fi" class="asnaf-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col justify-between transition">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Asnaf Ke-5 • Huruf "Fi"</span>
+                <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">Riqab</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 shrink-0">
+                Kondisional
+              </span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Hamba sahaya (budak <em>mukatab</em>) yang sedang berupaya menebus kemerdekaan dirinya melalui perjanjian dengan tuannya. Dalam konteks sosial masa kini, perbudakan formal sudah tidak ada.
+            </p>
+          </div>
+        </article>
+
+        <!-- 6. Gharim -->
+        <article data-asnaf-id="gharim" data-asnaf-group="fi" class="asnaf-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col justify-between transition">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Asnaf Ke-6 • Huruf "Fi"</span>
+                <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">Gharim</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 shrink-0">
+                Kondisional (Pelunasan Utang)
+              </span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Orang yang terlilit utang dan tidak mampu melunasinya, dengan syarat utang tersebut digunakan untuk kebutuhan pokok yang mubah atau kemaslahatan (seperti mendamaikan perselisihan), bukan untuk maksiat atau gaya hidup boros.
+            </p>
+            <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-5">
+              <li><strong>Wajib Diverifikasi:</strong> Amil menelusuri asal-usul utang, jatuh tempo, dan ketidakmampuan bayar calon penerima.</li>
+              <li><strong>Status Ganda:</strong> Seseorang tidak menerima dua jatah sekaligus dari 7 golongan (misal miskin sekaligus gharim; dipilih salah satu yang sesuai), kecuali amil yang juga miskin/gharim tetap berhak atas upah kerjanya.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 7. Fisabilillah -->
+        <article data-asnaf-id="fisabilillah" data-asnaf-group="fi" class="asnaf-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col justify-between transition">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Asnaf Ke-7 • Huruf "Fi"</span>
+                <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">Fisabilillah</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 shrink-0">
+                Kondisional (Makna Ketat Syafi'i)
+              </span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Berdasarkan pendapat muktamad dalam fikih mazhab Syafi'i, <em>fisabilillah</em> dimaknai secara khusus sebagai sukarelawan perang di jalan Allah yang tidak mendapatkan gaji/tunjangan tetap dari negara.
+            </p>
+            <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-5">
+              <li><strong>Catatan Praktis Guru Ngaji / Pengajar:</strong> Guru ngaji atau pengajar yang secara ekonomi kurang mampu sebaiknya didata dan disalurkan melalui jalur <strong>fakir atau miskin</strong> (dengan mengecek kondisi ekonomi keluarga/penafkahnya), bukan disamaratakan sebagai <em>fisabilillah</em>.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 8. Ibnu Sabil -->
+        <article data-asnaf-id="ibnu-sabil" data-asnaf-group="fi" class="asnaf-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col justify-between transition">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Asnaf Ke-8 • Huruf "Fi"</span>
+                <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">Ibnu Sabil</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 shrink-0">
+                Kondisional (Bekal Perjalanan)
+              </span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Musafir yang sedang menempuh perjalanan dengan tujuan yang diperbolehkan syariat (bukan perjalanan maksiat) dan kehabisan bekal/biaya di tengah perjalanan sehingga membutuhkan bantuan untuk melanjutkan safar atau pulang ke tempat asalnya.
+            </p>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Tabel Ringkasan Kaidah Lapangan & Etika Survei -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-extrabold text-emerald-900">Kaidah Praktis &amp; Etika Survei Mustahik</h3>
+            <p class="text-sm text-slate-600">Pedoman sikap amil saat pendataan warga dan penyaluran zakat di lapangan.</p>
+          </div>
+          <button
+            id="btn-jump-kalkulator"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold transition cursor-pointer self-start sm:self-auto no-print"
+          >
+            <span>Buka Kalkulator Survei 4 Pilar</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-emerald-900 text-white">
+                <th class="py-3 px-4 rounded-tl-xl font-semibold">Aspek Lapangan</th>
+                <th class="py-3 px-4 rounded-tr-xl font-semibold">Ketentuan &amp; Praktik Terbaik</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-semibold text-slate-900">Etika Petugas Survei</td>
+                <td class="py-3 px-4 text-slate-700">Bersikap ramah, empatik, dan memuliakan warga seperti saudara sendiri—bukan seperti penyidik. Seluruh data kondisi ekonomi, tanggungan, dan utang warga wajib dijaga kerahasiaannya.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-semibold text-slate-900">Lansia yang Ditanggung Anak</td>
+                <td class="py-3 px-4 text-slate-700">Orang tua lanjut usia yang tidak berpenghasilan namun kebutuhan makan, tempat tinggal, dan kesehatannya sudah ditanggung secara layak oleh anaknya tidak masuk fakir/miskin; yang dinilai adalah kondisi ekonomi keluarga penanggung nafkah.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-semibold text-slate-900">Pekerja Musiman / Kontrak</td>
+                <td class="py-3 px-4 text-slate-700">Dinilai berdasarkan kondisi riil saat survei/wawancara dilakukan menjelang penyaluran zakat, bukan sekadar asumsi masa lalu atau masa depan.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-semibold text-slate-900">Waktu Penyaluran &amp; Piket</td>
+                <td class="py-3 px-4 text-slate-700">Zakat fitrah diutamakan disalurkan sebelum pelaksanaan salat Idulfitri. Petugas amil dapat mengatur jadwal piket bergilir (termasuk lembur yang dihitung secara adil dalam <em>ujrah mitsil</em>) agar penyaluran tuntas tepat waktu.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FITUR 2: KALKULATOR & FORMULIR SURVEI MUSTAHIK 4 PILAR                -->
+    <!-- ===================================================================== -->
+    <section id="panel-kalkulator" role="tabpanel" aria-labelledby="tab-btn-kalkulator" class="tab-panel hidden space-y-6 print-section-break">
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-slate-100 pb-5 mb-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">
+              Instrumen Survei Objektif (Metode Masjid Al-Furqon)
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-emerald-900 mt-2">
+              Kalkulator &amp; Formulir Survei Mustahik 4 Pilar
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Hitung otomatis rasio kemampuan ekonomi keluarga bulanan: <strong>Fakir (&lt; 50%)</strong>, <strong>Miskin (≥ 50% &amp; Defisit)</strong>, atau <strong>Cukup / Tidak Defisit</strong>, beserta selisih kekurangan bulanan.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 no-print">
+            <button
+              id="btn-load-sample"
+              type="button"
+              class="px-3.5 py-2 rounded-xl border border-amber-400 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold transition cursor-pointer"
+            >
+              Isi Contoh Data
+            </button>
+            <button
+              id="btn-reset-form"
+              type="button"
+              class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer"
+            >
+              Kosongkan Form
+            </button>
+          </div>
+        </div>
+
+        <form id="survey-form" class="grid grid-cols-1 lg:grid-cols-12 gap-6" novalidate>
+          <!-- Kolom Kiri: Input 4 Pilar Survei (8 Kolom di Layar Besar) -->
+          <div class="lg:col-span-8 space-y-6">
+
+            <!-- PILAR 1: Profil & Tanggungan Keluarga Serumah -->
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5 space-y-4">
+              <div class="flex items-center gap-2.5 border-b border-slate-200 pb-3">
+                <span class="w-7 h-7 rounded-lg bg-emerald-800 text-amber-300 font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-base">Pilar 1: Profil &amp; Tanggungan Keluarga Serumah</h3>
+                  <p class="text-xs text-slate-500">Data kepala keluarga, wilayah, dan jumlah jiwa yang tinggal serumah / dalam tanggungan.</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="nama-kk" class="block text-xs font-bold text-slate-700 mb-1">
+                    Nama Kepala Keluarga <span class="text-amber-700">*</span>
+                  </label>
+                  <input
+                    id="nama-kk"
+                    name="namaKk"
+                    type="text"
+                    required
+                    placeholder="Contoh: Bapak Ahmad Suryadi"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-700 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label for="wilayah" class="block text-xs font-bold text-slate-700 mb-1">
+                    RT / RW / Dusun (Desa Watugede)
+                  </label>
+                  <input
+                    id="wilayah"
+                    name="wilayah"
+                    type="text"
+                    placeholder="Contoh: RT 03 / RW 02, Dusun Krajan"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-700 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label for="pekerjaan" class="block text-xs font-bold text-slate-700 mb-1">
+                    Pekerjaan / Sumber Nafkah Utama
+                  </label>
+                  <input
+                    id="pekerjaan"
+                    name="pekerjaan"
+                    type="text"
+                    placeholder="Contoh: Buruh tani / Pekerja serabutan"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-700 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label for="jumlah-tanggungan" class="block text-xs font-bold text-slate-700 mb-1">
+                    Jumlah Jiwa Keluarga Serumah
+                  </label>
+                  <input
+                    id="jumlah-tanggungan"
+                    name="jumlahTanggungan"
+                    type="number"
+                    min="1"
+                    max="30"
+                    value="4"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-700 focus:outline-none"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- PILAR 2: Akumulasi Pemasukan Bulanan -->
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5 space-y-4">
+              <div class="flex items-center gap-2.5 border-b border-slate-200 pb-3">
+                <span class="w-7 h-7 rounded-lg bg-emerald-800 text-amber-300 font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-base">Pilar 2: Akumulasi Pemasukan Bulanan</h3>
+                  <p class="text-xs text-slate-500">Gabungkan seluruh pemasukan rutin bulanan keluarga serumah (dalam Rupiah).</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="pemasukan-kk" class="block text-xs font-bold text-slate-700 mb-1">
+                    Penghasilan Kepala Keluarga / Bulan (Rp)
+                  </label>
+                  <input
+                    id="pemasukan-kk"
+                    type="number"
+                    min="0"
+                    step="1000"
+                    value="0"
+                    class="calc-input w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-emerald-700 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label for="pemasukan-pasangan" class="block text-xs font-bold text-slate-700 mb-1">
+                    Penghasilan Istri / Pasangan / Bulan (Rp)
+                  </label>
+                  <input
+                    id="pemasukan-pasangan"
+                    type="number"
+                    min="0"
+                    step="1000"
+                    value="0"
+                    class="calc-input w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-emerald-700 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label for="pemasukan-anak" class="block text-xs font-bold text-slate-700 mb-1">
+                    Kontribusi Anak / Anggota Serumah / Bulan (Rp)
+                  </label>
+                  <input
+                    id="pemasukan-anak"
+                    type="number"
+                    min="0"
+                    step="1000"
+                    value="0"
+                    class="calc-input w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-emerald-700 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label for="pemasukan-lain" class="block text-xs font-bold text-slate-700 mb-1">
+                    Bantuan Rutin / Pemasukan Lain / Bulan (Rp)
+                  </label>
+                  <input
+                    id="pemasukan-lain"
+                    type="number"
+                    min="0"
+                    step="1000"
+                    value="0"
+                    class="calc-input w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-emerald-700 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-emerald-900 text-white px-4 py-3 flex items-center justify-between">
+                <span class="text-xs sm:text-sm font-semibold text-emerald-100">Total Akumulasi Pemasukan Bulanan</span>
+                <span id="display-total-pemasukan" class="text-base sm:text-lg font-extrabold text-amber-300">Rp 0</span>
+              </div>
+            </div>
+
+            <!-- PILAR 3: 7 Komponen Pengeluaran Pokok Bulanan -->
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5 space-y-4">
+              <div class="flex items-center gap-2.5 border-b border-slate-200 pb-3">
+                <span class="w-7 h-7 rounded-lg bg-emerald-800 text-amber-300 font-extrabold text-sm flex items-center justify-center shrink-0">3</span>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-base">Pilar 3: 7 Komponen Pengeluaran Pokok Bulanan</h3>
+                  <p class="text-xs text-slate-500">Seluruh angka dihitung dalam satuan kebutuhan bulanan (pakaian dihitung tahunan lalu dibagi 12).</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="exp-makanan" class="block text-xs font-bold text-slate-700 mb-1">
+                    1. Makanan Pokok / Bulan (Rp)
+                  </label>
+                  <input
+                    id="exp-makanan"
+                    type="number"
+                    min="0"
+                    step="1000"
+                    value="0"
+                    class="calc-input w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-emerald-700 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label for="exp-sekolah" class="block text-xs font-bold text-slate-700 mb-1">
+                    2. Sekolah (s.d. SMA/Sederajat) / Bulan (Rp)
+                  </label>
+                  <input
+                    id="exp-sekolah"
+                    type="number"
+                    min="0"
+                    step="1000"
+                    value="0"
+                    class="calc-input w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-emerald-700 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label for="exp-transportasi" class="block text-xs font-bold text-slate-700 mb-1">
+                    3. Transportasi / Bulan (Rp)
+                  </label>
+                  <input
+                    id="exp-transportasi"
+                    type="number"
+                    min="0"
+                    step="1000"
+                    value="0"
+                    class="calc-input w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-emerald-700 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label for="exp-sewa" class="block text-xs font-bold text-slate-700 mb-1">
+                    4. Sewa / Cicilan Tempat Tinggal / Bulan (Rp)
+                  </label>
+                  <input
+                    id="exp-sewa"
+                    type="number"
+                    min="0"
+                    step="1000"
+                    value="0"
+                    class="calc-input w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-emerald-700 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label for="exp-pakaian-tahunan" class="block text-xs font-bold text-slate-700 mb-1">
+                    5a. Pakaian / Sandang per Tahun (Rp)
+                  </label>
+                  <input
+                    id="exp-pakaian-tahunan"
+                    type="number"
+                    min="0"
+                    step="1000"
+                    value="0"
+                    class="calc-input w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-emerald-700 focus:outline-none"
+                  />
+                  <p class="mt-1 text-xs text-emerald-800 font-semibold">
+                    Porsi bulanan (÷ 12): <span id="display-pakaian-bulanan">Rp 0</span>
+                  </p>
+                </div>
+
+                <div>
+                  <label for="exp-kesehatan" class="block text-xs font-bold text-slate-700 mb-1">
+                    6. Kesehatan / Bulan (Rp)
+                  </label>
+                  <input
+                    id="exp-kesehatan"
+                    type="number"
+                    min="0"
+                    step="1000"
+                    value="0"
+                    class="calc-input w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-emerald-700 focus:outline-none"
+                  />
+                </div>
+
+                <div class="sm:col-span-2">
+                  <label for="exp-utilitas" class="block text-xs font-bold text-slate-700 mb-1">
+                    7. Listrik &amp; Air / Bulan (Rp)
+                  </label>
+                  <input
+                    id="exp-utilitas"
+                    type="number"
+                    min="0"
+                    step="1000"
+                    value="0"
+                    class="calc-input w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-emerald-700 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
+                <span class="text-xs sm:text-sm font-semibold text-slate-200">Total 7 Komponen Pengeluaran Pokok Bulanan</span>
+                <span id="display-total-pengeluaran" class="text-base sm:text-lg font-extrabold text-amber-300">Rp 0</span>
+              </div>
+            </div>
+
+            <!-- PILAR 4: Verifikasi Utang / Gharim -->
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5 space-y-4">
+              <div class="flex items-center gap-2.5 border-b border-slate-200 pb-3">
+                <span class="w-7 h-7 rounded-lg bg-emerald-800 text-amber-300 font-extrabold text-sm flex items-center justify-center shrink-0">4</span>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-base">Pilar 4: Verifikasi Utang / <em>Gharim</em></h3>
+                  <p class="text-xs text-slate-500">Catatan kewajiban utang mendesak dan tujuan penggunaan dana utang.</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="nominal-utang" class="block text-xs font-bold text-slate-700 mb-1">
+                    Nominal Utang / Cicilan Mendesak (Rp)
+                  </label>
+                  <input
+                    id="nominal-utang"
+                    type="number"
+                    min="0"
+                    step="1000"
+                    value="0"
+                    class="calc-input w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-emerald-700 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label for="status-utang-syari" class="block text-xs font-bold text-slate-700 mb-1">
+                    Klasifikasi Peruntukan Utang
+                  </label>
+                  <select
+                    id="status-utang-syari"
+                    class="calc-input w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-emerald-700 focus:outline-none"
+                  >
+                    <option value="none">Tidak ada utang mendesak</option>
+                    <option value="mubah_layak">Kebutuhan pokok / mubah / islah (Memenuhi syarat Gharim)</option>
+                    <option value="non_syari">Konsumtif berlebih / maksiat / spekulasi (Tidak memenuhi Gharim)</option>
+                  </select>
+                </div>
+
+                <div class="sm:col-span-2">
+                  <label for="keterangan-utang" class="block text-xs font-bold text-slate-700 mb-1">
+                    Keterangan / Catatan Verifikasi Lapangan
+                  </label>
+                  <textarea
+                    id="keterangan-utang"
+                    rows="2"
+                    placeholder="Contoh: Utang untuk kebutuhan makan dan berobat saat sakit, tidak mampu melunasi."
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-700 focus:outline-none"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Kolom Kanan: Panel Hasil Kalkulasi Otomatis & Simpan (4 Kolom di Layar Besar) -->
+          <div class="lg:col-span-4 space-y-4">
+            <div class="lg:sticky lg:top-20 rounded-2xl border-2 border-emerald-800 bg-white p-5 shadow-sm space-y-5">
+              <div class="border-b border-slate-100 pb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Hasil Diagnosa Otomatis</span>
+                <h3 class="text-lg font-extrabold text-emerald-900 mt-0.5">Ringkasan Kelayakan Survei</h3>
+              </div>
+
+              <!-- Badge Status Utama -->
+              <div id="result-status-box" class="rounded-2xl p-4 bg-slate-100 border border-slate-200 space-y-1.5">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Kategori Rekomendasi</p>
+                <p id="result-kategori" class="text-xl font-extrabold text-slate-800">Belum Ada Data</p>
+                <p id="result-alasan" class="text-xs text-slate-600 leading-relaxed">
+                  Masukkan pemasukan dan pengeluaran pokok bulanan untuk menghitung rasio kemampuan.
+                </p>
+              </div>
+
+              <!-- Metrik Angka Utama -->
+              <div class="space-y-3 text-sm">
+                <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                  <span class="text-slate-600 font-medium">Rasio Kemampuan (Pemasukan / Pengeluaran)</span>
+                  <span id="result-rasio" class="font-extrabold text-emerald-900 text-base">0,0%</span>
+                </div>
+
+                <!-- Visualisasi Bar Rasio -->
+                <div class="space-y-1.5">
+                  <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden border border-slate-200">
+                    <div id="result-rasio-bar" class="h-full bg-emerald-700 transition-all duration-300" style="width: 0%;"></div>
+                  </div>
+                  <div class="flex justify-between text-[11px] font-semibold text-slate-500">
+                    <span>0%</span>
+                    <span class="text-amber-700">Batas Fakir: &lt; 50%</span>
+                    <span>100%+</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                  <span class="text-slate-600 font-medium">Total Pemasukan / Bln</span>
+                  <span id="summary-pemasukan" class="font-bold text-slate-900">Rp 0</span>
+                </div>
+
+                <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                  <span class="text-slate-600 font-medium">Total Pengeluaran / Bln</span>
+                  <span id="summary-pengeluaran" class="font-bold text-slate-900">Rp 0</span>
+                </div>
+
+                <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 flex items-center justify-between">
+                  <div>
+                    <span id="label-selisih" class="block text-xs font-bold text-amber-900">Selisih Kekurangan / Defisit</span>
+                    <span class="text-[11px] text-amber-800">Pengeluaran − Pemasukan</span>
+                  </div>
+                  <span id="result-defisit" class="text-base font-extrabold text-amber-900">Rp 0</span>
+                </div>
+
+                <div id="result-gharim-note" class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-700 hidden"></div>
+              </div>
+
+              <!-- Tombol Simpan ke Rekapitulasi -->
+              <div class="pt-2 space-y-2.5 no-print">
+                <button
+                  id="btn-save-survey"
+                  type="submit"
+                  class="w-full py-3 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-sm shadow-sm transition cursor-pointer flex items-center justify-center gap-2"
+                >
+                  <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Simpan ke Rekapitulasi</span>
+                </button>
+                <p class="text-[11px] text-slate-500 text-center">
+                  Data tersimpan otomatis di peramban (<code>localStorage</code>) perangkat Anda.
+                </p>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FITUR 3: REKAPITULASI MUSTAHIK, EKSPOR CSV & CETAK A4                 -->
+    <!-- ===================================================================== -->
+    <section id="panel-rekap" role="tabpanel" aria-labelledby="tab-btn-rekap" class="tab-panel hidden space-y-6 print-section-break">
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">
+              Arsip Pendataan &amp; Pelaporan UPZIS
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-emerald-900 mt-2">
+              Daftar Rekapitulasi Survei Mustahik
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Kelola data survei tersimpan, saring berdasarkan kategori mustahik, ekspor ke CSV, atau cetak laporan A4.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 no-print">
+            <button
+              id="btn-export-csv-rekap"
+              type="button"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition cursor-pointer"
+            >
+              <span>Ekspor CSV</span>
+            </button>
+
+            <button
+              id="btn-print-rekap"
+              type="button"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-sm transition cursor-pointer"
+            >
+              <span>Cetak A4</span>
+            </button>
+
+            <button
+              id="btn-clear-all"
+              type="button"
+              class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-sm transition cursor-pointer"
+            >
+              <span>Hapus Semua</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ringkasan Statistik Cepat -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+            <p class="text-xs font-bold text-slate-500 uppercase">Total Tersurvei</p>
+            <p id="stat-total" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+          </div>
+          <div class="rounded-2xl border border-rose-200 bg-rose-50/70 p-4">
+            <p class="text-xs font-bold text-rose-700 uppercase">Fakir (&lt; 50%)</p>
+            <p id="stat-fakir" class="text-2xl font-extrabold text-rose-800 mt-1">0</p>
+          </div>
+          <div class="rounded-2xl border border-amber-300 bg-amber-50/80 p-4">
+            <p class="text-xs font-bold text-amber-800 uppercase">Miskin (≥ 50% Defisit)</p>
+            <p id="stat-miskin" class="text-2xl font-extrabold text-amber-900 mt-1">0</p>
+          </div>
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4">
+            <p class="text-xs font-bold text-emerald-800 uppercase">Total Defisit / Bln</p>
+            <p id="stat-defisit" class="text-lg sm:text-xl font-extrabold text-emerald-900 mt-1">Rp 0</p>
+          </div>
+        </div>
+
+        <!-- Pencarian & Filter Rekapitulasi -->
+        <div class="flex flex-col sm:flex-row gap-3 no-print">
+          <div class="flex-1">
+            <label for="search-rekap" class="sr-only">Cari nama kepala keluarga atau wilayah</label>
+            <input
+              id="search-rekap"
+              type="search"
+              placeholder="Cari nama kepala keluarga, RT/RW, atau pekerjaan..."
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 focus:border-emerald-700 focus:bg-white focus:outline-none"
+            />
+          </div>
+          <div class="w-full sm:w-56">
+            <label for="filter-kategori-rekap" class="sr-only">Filter kategori mustahik</label>
+            <select
+              id="filter-kategori-rekap"
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-emerald-700 focus:bg-white focus:outline-none"
+            >
+              <option value="all">Semua Kategori</option>
+              <option value="Fakir">Fakir (&lt; 50%)</option>
+              <option value="Miskin">Miskin (≥ 50% Defisit)</option>
+              <option value="Gharim (Utang Syar'i)">Gharim (Utang Syar'i)</option>
+              <option value="Tidak Defisit / Cukup">Tidak Defisit / Cukup</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Tabel Rekapitulasi -->
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-emerald-900 text-white text-xs uppercase tracking-wider">
+                <th class="py-3 px-3.5 font-bold">No</th>
+                <th class="py-3 px-3.5 font-bold">Kepala Keluarga &amp; Wilayah</th>
+                <th class="py-3 px-3.5 font-bold">Jiwa</th>
+                <th class="py-3 px-3.5 font-bold">Pemasukan / Bln</th>
+                <th class="py-3 px-3.5 font-bold">Pengeluaran / Bln</th>
+                <th class="py-3 px-3.5 font-bold">Rasio</th>
+                <th class="py-3 px-3.5 font-bold">Defisit / Bln</th>
+                <th class="py-3 px-3.5 font-bold">Kategori</th>
+                <th class="py-3 px-3.5 font-bold no-print">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="rekap-tbody" class="divide-y divide-slate-200 bg-white">
+              <!-- Diisi secara dinamis oleh JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Aplikasi -->
+  <footer class="bg-emerald-950 text-emerald-100 border-t-4 border-amber-500 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs sm:text-sm">
+      <div>
+        <p class="font-bold text-white">Panduan Praktis Amil Zakat Syar'i — UPZIS Ranting NU Desa Watugede</p>
+        <p class="text-emerald-200/80 mt-0.5">
+          Kajian Dr. KH. Muh. Kholison, M.Pd. &amp; Ustaz Qodir • Dirangkum oleh: <strong class="text-amber-300">Domet, S.Pd.I</strong>
+        </p>
+      </div>
+      <div class="text-emerald-200/75 text-xs">
+        Penyimpanan lokal aktif (<code>localStorage</code>) • Siap cetak A4
+      </div>
+    </div>
+  </footer>
+
+  <!-- Logika Aplikasi Interaktif -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Kunci penyimpanan localStorage
+      const STORAGE_KEY = 'upzis_watugede_survei_mustahik_v1';
+
+      // State aplikasi dalam memori
+      let records = [];
+      let pendingConfirmCallback = null;
+
+      // Referensi elemen DOM utama
+      const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+      const tabPanels = Array.from(document.querySelectorAll('.tab-panel'));
+      const asnafFilter = document.getElementById('asnaf-filter');
+      const asnafCards = Array.from(document.querySelectorAll('.asnaf-card'));
+
+      const surveyForm = document.getElementById('survey-form');
+      const calcInputs = Array.from(document.querySelectorAll('.calc-input'));
+
+      // Format mata uang Rupiah Indonesia
+      function formatRupiah(amount) {
+        const num = Number.isFinite(amount) ? Math.round(amount) : 0;
+        return new Intl.NumberFormat('id-ID', {
+          style: 'currency',
+          currency: 'IDR',
+          minimumFractionDigits: 0,
+          maximumFractionDigits: 0
+        }).format(num);
+      }
+
+      // Pembacaan angka aman dari input numerik (mengabaikan nilai negatif)
+      function readPositiveNumber(id) {
+        const el = document.getElementById(id);
+        if (!el) return 0;
+        const val = parseFloat(el.value);
+        return Number.isFinite(val) && val > 0 ? val : 0;
+      }
+
+      // Menampilkan notifikasi non-blocking (pengganti alert)
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+
+        const toast = document.createElement('div');
+        const styles = type === 'error'
+          ? 'bg-rose-900 text-white border-rose-400'
+          : type === 'warning'
+            ? 'bg-amber-900 text-amber-50 border-amber-400'
+            : 'bg-emerald-900 text-white border-amber-400';
+
+        toast.className = `${styles} border-l-4 rounded-xl px-4 py-3 shadow-lg text-sm font-medium flex items-center justify-between gap-3 transition-all`;
+        toast.innerHTML = `
+          <span>${escapeHtml(message)}</span>
+          <button type="button" class="text-white/80 hover:text-white font-bold px-1 cursor-pointer" aria-label="Tutup notifikasi">✕</button>
+        `;
+
+        const closeBtn = toast.querySelector('button');
+        const removeToast = () => {
+          toast.remove();
+        };
+        closeBtn.addEventListener('click', removeToast);
+        container.appendChild(toast);
+
+        setTimeout(removeToast, 3600);
+      }
+
+      // Escape karakter HTML untuk keamanan rendering teks
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Modal konfirmasi kustom (pengganti confirm)
+      function openConfirmModal(message, onConfirm) {
+        const modal = document.getElementById('confirm-modal');
+        const msgEl = document.getElementById('confirm-modal-message');
+        msgEl.textContent = message;
+        pendingConfirmCallback = onConfirm;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeConfirmModal() {
+        const modal = document.getElementById('confirm-modal');
+        pendingConfirmCallback = null;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      document.getElementById('confirm-cancel-btn').addEventListener('click', closeConfirmModal);
+      document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+        const fn = pendingConfirmCallback;
+        closeConfirmModal();
+        if (typeof fn === 'function') fn();
+      });
+
+      // Navigasi Tab Utama
+      function switchTab(targetTab) {
+        tabButtons.forEach((btn) => {
+          const isActive = btn.dataset.tab === targetTab;
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          if (isActive) {
+            btn.className = 'tab-btn flex items-center justify-center sm:justify-start gap-2.5 px-4 py-3 rounded-xl text-sm font-bold bg-emerald-800 text-white shadow-xs transition cursor-pointer';
+          } else {
+            btn.className = 'tab-btn flex items-center justify-center sm:justify-start gap-2.5 px-4 py-3 rounded-xl text-sm font-semibold bg-emerald-50 text-emerald-900 hover:bg-emerald-100 border border-emerald-200/70 transition cursor-pointer';
+          }
+        });
+
+        tabPanels.forEach((panel) => {
+          const panelKey = panel.id.replace('panel-', '');
+          if (panelKey === targetTab) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('btn-jump-kalkulator').addEventListener('click', () => {
+        switchTab('kalkulator');
+      });
+
+      // Filter Kartu 8 Asnaf pada Modul Fikih
+      asnafFilter.addEventListener('change', () => {
+        const selected = asnafFilter.value;
+        asnafCards.forEach((card) => {
+          const id = card.dataset.asnafId;
+          const group = card.dataset.asnafGroup;
+          const matches =
+            selected === 'all' ||
+            selected === id ||
+            selected === group;
+
+          card.classList.toggle('hidden', !matches);
+          card.classList.toggle('ring-2', matches && selected !== 'all');
+          card.classList.toggle('ring-amber-500', matches && selected !== 'all');
+        });
+      });
+
+      // Perhitungan Kalkulator Survei 4 Pilar secara real-time
+      function calculateSurveyMetrics() {
+        const pemasukanKk = readPositiveNumber('pemasukan-kk');
+        const pemasukanPasangan = readPositiveNumber('pemasukan-pasangan');
+        const pemasukanAnak = readPositiveNumber('pemasukan-anak');
+        const pemasukanLain = readPositiveNumber('pemasukan-lain');
+        const totalPemasukan = pemasukanKk + pemasukanPasangan + pemasukanAnak + pemasukanLain;
+
+        const expMakanan = readPositiveNumber('exp-makanan');
+        const expSekolah = readPositiveNumber('exp-sekolah');
+        const expTransportasi = readPositiveNumber('exp-transportasi');
+        const expSewa = readPositiveNumber('exp-sewa');
+        const expPakaianTahunan = readPositiveNumber('exp-pakaian-tahunan');
+        const expPakaianBulanan = expPakaianTahunan / 12;
+        const expKesehatan = readPositiveNumber('exp-kesehatan');
+        const expUtilitas = readPositiveNumber('exp-utilitas');
+
+        const totalPengeluaran =
+          expMakanan +
+          expSekolah +
+          expTransportasi +
+          expSewa +
+          expPakaianBulanan +
+          expKesehatan +
+          expUtilitas;
+
+        const nominalUtang = readPositiveNumber('nominal-utang');
+        const statusUtangSyari = document.getElementById('status-utang-syari').value;
+
+        // Perhitungan rasio kemampuan: (Total Pemasukan / Total Pengeluaran Pokok) * 100
+        let rasioPersen = 0;
+        let hasPengeluaran = totalPengeluaran > 0;
+        if (hasPengeluaran) {
+          rasioPersen = (totalPemasukan / totalPengeluaran) * 100;
+        } else if (totalPemasukan > 0) {
+          rasioPersen = 100;
+        }
+
+        // Selisih kekurangan / defisit bulanan (pengeluaran - pemasukan; minimal 0 jika surplus)
+        const defisitBulanan = Math.max(0, totalPengeluaran - totalPemasukan);
+        const surplusBulanan = Math.max(0, totalPemasukan - totalPengeluaran);
+
+        // Penentuan kategori mustahik berdasarkan aturan:
+        // - Fakir: rasio < 50% dari pengeluaran pokok (saat ada kebutuhan pengeluaran)
+        // - Miskin: rasio >= 50% namun masih defisit (pemasukan < pengeluaran)
+        // - Tidak Defisit / Cukup: pemasukan >= pengeluaran pokok
+        let kategori = 'Tidak Defisit / Cukup';
+        let alasan = 'Pemasukan bulanan mencukupi atau melampaui pengeluaran pokok yang tercatat.';
+        let badgeClass = 'bg-emerald-50 border-emerald-300 text-emerald-950';
+        let titleClass = 'text-emerald-900';
+        let barClass = 'bg-emerald-600';
+
+        if (!hasPengeluaran && totalPemasukan === 0) {
+          kategori = 'Belum Ada Data';
+          alasan = 'Isi nominal pemasukan dan pengeluaran pokok bulanan untuk melihat kategori.';
+          badgeClass = 'bg-slate-100 border-slate-200 text-slate-800';
+          titleClass = 'text-slate-800';
+          barClass = 'bg-slate-400';
+        } else if (hasPengeluaran && rasioPersen < 50) {
+          kategori = 'Fakir';
+          alasan = `Rasio pemasukan terhadap kebutuhan pokok ${rasioPersen.toFixed(1)}% (< 50%) dengan defisit ${formatRupiah(defisitBulanan)}/bulan.`;
+          badgeClass = 'bg-rose-50 border-rose-300 text-rose-950';
+          titleClass = 'text-rose-800';
+          barClass = 'bg-rose-600';
+        } else if (hasPengeluaran && defisitBulanan > 0) {
+          kategori = 'Miskin';
+          alasan = `Rasio pemasukan ${rasioPersen.toFixed(1)}% (≥ 50%), namun masih defisit ${formatRupiah(defisitBulanan)}/bulan dibanding kebutuhan pokok.`;
+          badgeClass = 'bg-amber-50 border-amber-400 text-amber-950';
+          titleClass = 'text-amber-900';
+          barClass = 'bg-amber-500';
+        }
+
+        // Catatan tambahan Gharim jika ada utang
+        const gharimNoteEl = document.getElementById('result-gharim-note');
+        let gharimStatusText = 'Tidak ada';
+        if (nominalUtang > 0 && statusUtangSyari === 'mubah_layak') {
+          gharimStatusText = `Gharim Layak (${formatRupiah(nominalUtang)})`;
+          gharimNoteEl.classList.remove('hidden');
+          gharimNoteEl.innerHTML = `<strong class="text-emerald-900">Catatan Gharim:</strong> Tercatat utang mubah/mendesak sebesar <strong>${formatRupiah(nominalUtang)}</strong>. Perhatikan aturan status ganda (tidak menerima 2 jatah sekaligus dari 7 golongan mustahik; pilih kategori prioritas).`;
+        } else if (nominalUtang > 0 && statusUtangSyari === 'non_syari') {
+          gharimStatusText = `Utang Non-Syar'i (${formatRupiah(nominalUtang)})`;
+          gharimNoteEl.classList.remove('hidden');
+          gharimNoteEl.innerHTML = `<strong class="text-amber-900">Catatan Verifikasi Utang:</strong> Utang tercatat untuk keperluan konsumtif berlebih/maksiat sehingga tidak memenuhi kriteria <em>gharim</em> syar'i.`;
+        } else {
+          gharimNoteEl.classList.add('hidden');
+          gharimNoteEl.textContent = '';
+        }
+
+        // Perbarui tampilan di DOM
+        document.getElementById('display-pakaian-bulanan').textContent = formatRupiah(expPakaianBulanan);
+        document.getElementById('display-total-pemasukan').textContent = formatRupiah(totalPemasukan);
+        document.getElementById('display-total-pengeluaran').textContent = formatRupiah(totalPengeluaran);
+
+        document.getElementById('summary-pemasukan').textContent = formatRupiah(totalPemasukan);
+        document.getElementById('summary-pengeluaran').textContent = formatRupiah(totalPengeluaran);
+        document.getElementById('result-rasio').textContent = `${rasioPersen.toFixed(1).replace('.', ',')}%`;
+
+        const clampedBarWidth = Math.min(100, Math.max(0, rasioPersen));
+        const barEl = document.getElementById('result-rasio-bar');
+        barEl.style.width = `${clampedBarWidth}%`;
+        barEl.className = `h-full ${barClass} transition-all duration-300`;
+
+        const statusBox = document.getElementById('result-status-box');
+        statusBox.className = `rounded-2xl p-4 border space-y-1.5 ${badgeClass}`;
+
+        const kategoriEl = document.getElementById('result-kategori');
+        kategoriEl.textContent = kategori;
+        kategoriEl.className = `text-xl font-extrabold ${titleClass}`;
+
+        document.getElementById('result-alasan').textContent = alasan;
+
+        const labelSelisih = document.getElementById('label-selisih');
+        const defisitEl = document.getElementById('result-defisit');
+        if (defisitBulanan > 0) {
+          labelSelisih.textContent = 'Selisih Kekurangan / Defisit';
+          defisitEl.textContent = formatRupiah(defisitBulanan);
+          defisitEl.className = 'text-base font-extrabold text-rose-800';
+        } else if (surplusBulanan > 0) {
+          labelSelisih.textContent = 'Selisih Surplus Bulanan';
+          defisitEl.textContent = `+${formatRupiah(surplusBulanan)}`;
+          defisitEl.className = 'text-base font-extrabold text-emerald-800';
+        } else {
+          labelSelisih.textContent = 'Selisih Kekurangan / Defisit';
+          defisitEl.textContent = 'Rp 0';
+          defisitEl.className = 'text-base font-extrabold text-slate-800';
+        }
+
+        return {
+          jumlahTanggungan: Math.max(1, parseInt(document.getElementById('jumlah-tanggungan').value, 10) || 1),
+          totalPemasukan,
+          totalPengeluaran,
+          expPakaianBulanan,
+          rasioPersen,
+          defisitBulanan,
+          kategori,
+          nominalUtang,
+          statusUtangSyari,
+          gharimStatusText
+        };
+      }
+
+      calcInputs.forEach((input) => {
+        input.addEventListener('input', calculateSurveyMetrics);
+        input.addEventListener('change', calculateSurveyMetrics);
+      });
+
+      // Mengisi contoh data survei untuk memudahkan pengujian/pelatihan
+      document.getElementById('btn-load-sample').addEventListener('click', () => {
+        document.getElementById('nama-kk').value = 'Bapak Miftahul Huda';
+        document.getElementById('wilayah').value = 'RT 04 / RW 02, Dusun Watugede';
+        document.getElementById('pekerjaan').value = 'Buruh harian & pengajar TPQ';
+        document.getElementById('jumlah-tanggungan').value = '5';
+
+        document.getElementById('pemasukan-kk').value = '650000';
+        document.getElementById('pemasukan-pasangan').value = '150000';
+        document.getElementById('pemasukan-anak').value = '0';
+        document.getElementById('pemasukan-lain').value = '0';
+
+        document.getElementById('exp-makanan').value = '1200000';
+        document.getElementById('exp-sekolah').value = '300000';
+        document.getElementById('exp-transportasi').value = '200000';
+        document.getElementById('exp-sewa').value = '0';
+        document.getElementById('exp-pakaian-tahunan').value = '600000';
+        document.getElementById('exp-kesehatan').value = '150000';
+        document.getElementById('exp-utilitas').value = '150000';
+
+        document.getElementById('nominal-utang').value = '500000';
+        document.getElementById('status-utang-syari').value = 'mubah_layak';
+        document.getElementById('keterangan-utang').value = 'Utang kebutuhan pokok saat paceklik.';
+
+        calculateSurveyMetrics();
+        showToast('Contoh data survei mustahik telah diisikan.', 'success');
+      });
+
+      // Mengosongkan formulir survei
+      function resetSurveyForm() {
+        surveyForm.reset();
+        document.getElementById('jumlah-tanggungan').value = '4';
+        calcInputs.forEach((inp) => {
+          if (inp.tagName === 'INPUT') inp.value = '0';
+        });
+        calculateSurveyMetrics();
+      }
+
+      document.getElementById('btn-reset-form').addEventListener('click', () => {
+        resetSurveyForm();
+        showToast('Formulir survei dikosongkan.', 'warning');
+      });
+
+      // Penyimpanan data ke localStorage
+      function loadRecordsFromStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            records = [];
+            return;
+          }
+          const parsed = JSON.parse(raw);
+          records = Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          console.error('Gagal membaca localStorage:', err);
+          records = [];
+          showToast('Tidak dapat membaca data tersimpan sebelumnya.', 'error');
+        }
+      }
+
+      function saveRecordsToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+          return true;
+        } catch (err) {
+          console.error('Gagal menyimpan ke localStorage:', err);
+          showToast('Gagal menyimpan data ke penyimpanan lokal perangkat.', 'error');
+          return false;
+        }
+      }
+
+      // Menangani submit formulir survei
+      surveyForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const namaKk = document.getElementById('nama-kk').value.trim();
+        if (!namaKk) {
+          showToast('Mohon isi Nama Kepala Keluarga terlebih dahulu.', 'error');
+          document.getElementById('nama-kk').focus();
+          return;
+        }
+
+        const metrics = calculateSurveyMetrics();
+        const newRecord = {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          tanggal: new Date().toLocaleDateString('id-ID', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+          }),
+          namaKk,
+          wilayah: document.getElementById('wilayah').value.trim() || '-',
+          pekerjaan: document.getElementById('pekerjaan').value.trim() || '-',
+          jumlahTanggungan: metrics.jumlahTanggungan,
+          totalPemasukan: metrics.totalPemasukan,
+          totalPengeluaran: metrics.totalPengeluaran,
+          rasioPersen: Number(metrics.rasioPersen.toFixed(1)),
+          defisitBulanan: metrics.defisitBulanan,
+          kategori: metrics.kategori,
+          nominalUtang: metrics.nominalUtang,
+          gharimStatusText: metrics.gharimStatusText,
+          keteranganUtang: document.getElementById('keterangan-utang').value.trim() || '-'
+        };
+
+        records.unshift(newRecord);
+        if (saveRecordsToStorage()) {
+          renderRekapTable();
+          showToast(`Data survei "${namaKk}" berhasil disimpan ke rekapitulasi.`, 'success');
+        }
+      });
+
+      // Badge kategori pada tabel rekapitulasi
+      function getCategoryBadgeHtml(kategori) {
+        if (kategori === 'Fakir') {
+          return '<span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-900 border border-rose-300">Fakir (&lt; 50%)</span>';
+        }
+        if (kategori === 'Miskin') {
+          return '<span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-950 border border-amber-300">Miskin (Defisit)</span>';
+        }
+        if (kategori === 'Belum Ada Data') {
+          return '<span class="inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">Belum Ada Data</span>';
+        }
+        return '<span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">Tidak Defisit</span>';
+      }
+
+      // Render tabel rekapitulasi dan statistik
+      function renderRekapTable() {
+        const tbody = document.getElementById('rekap-tbody');
+        const searchTerm = (document.getElementById('search-rekap').value || '').trim().toLowerCase();
+        const filterKat = document.getElementById('filter-kategori-rekap').value;
+
+        // Perbarui penghitung navigasi & statistik ringkasan
+        document.getElementById('nav-rekap-count').textContent = String(records.length);
+        document.getElementById('stat-total').textContent = String(records.length);
+
+        const fakirCount = records.filter((r) => r.kategori === 'Fakir').length;
+        const miskinCount = records.filter((r) => r.kategori === 'Miskin').length;
+        const totalDefisit = records.reduce((sum, r) => sum + (Number(r.defisitBulanan) || 0), 0);
+
+        document.getElementById('stat-fakir').textContent = String(fakirCount);
+        document.getElementById('stat-miskin').textContent = String(miskinCount);
+        document.getElementById('stat-defisit').textContent = formatRupiah(totalDefisit);
+
+        // Saring baris berdasarkan pencarian dan kategori
+        const filtered = records.filter((item) => {
+          const matchesKat =
+            filterKat === 'all' ||
+            (filterKat === 'Gharim (Utang Syar\'i)' && item.nominalUtang > 0 && String(item.gharimStatusText).includes('Gharim Layak')) ||
+            item.kategori === filterKat;
+
+          const haystack = `${item.namaKk} ${item.wilayah} ${item.pekerjaan} ${item.kategori}`.toLowerCase();
+          const matchesSearch = !searchTerm || haystack.includes(searchTerm);
+
+          return matchesKat && matchesSearch;
+        });
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="9" class="py-8 px-4 text-center text-slate-500">
+                Belum ada data survei yang sesuai. Silakan isi pada tab <strong>Kalkulator Survei 4 Pilar</strong> lalu klik <strong>Simpan ke Rekapitulasi</strong>.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tbody.innerHTML = filtered
+          .map((item, idx) => {
+            const gharimSub = item.nominalUtang > 0
+              ? `<span class="block text-[11px] text-amber-800 font-semibold mt-0.5">${escapeHtml(item.gharimStatusText)}</span>`
+              : '';
+
+            return `
+              <tr class="hover:bg-slate-50 transition">
+                <td class="py-3 px-3.5 font-semibold text-slate-600">${idx + 1}</td>
+                <td class="py-3 px-3.5">
+                  <div class="font-bold text-slate-900">${escapeHtml(item.namaKk)}</div>
+                  <div class="text-xs text-slate-500">${escapeHtml(item.wilayah)} • ${escapeHtml(item.pekerjaan)}</div>
+                </td>
+                <td class="py-3 px-3.5 font-medium text-slate-700">${escapeHtml(item.jumlahTanggungan)} jiwa</td>
+                <td class="py-3 px-3.5 font-semibold text-slate-800">${formatRupiah(item.totalPemasukan)}</td>
+                <td class="py-3 px-3.5 font-semibold text-slate-800">${formatRupiah(item.totalPengeluaran)}</td>
+                <td class="py-3 px-3.5 font-bold text-emerald-900">${Number(item.rasioPersen || 0).toFixed(1).replace('.', ',')}%</td>
+                <td class="py-3 px-3.5 font-bold text-rose-800">${formatRupiah(item.defisitBulanan)}</td>
+                <td class="py-3 px-3.5">
+                  ${getCategoryBadgeHtml(item.kategori)}
+                  ${gharimSub}
+                </td>
+                <td class="py-3 px-3.5 no-print">
+                  <button
+                    type="button"
+                    data-delete-id="${escapeHtml(item.id)}"
+                    class="btn-delete-row px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer"
+                  >
+                    Hapus
+                  </button>
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
+
+        // Pasang event listener hapus per baris
+        tbody.querySelectorAll('.btn-delete-row').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.dataset.deleteId;
+            const targetItem = records.find((r) => r.id === targetId);
+            const labelNama = targetItem ? targetItem.namaKk : 'data ini';
+            openConfirmModal(`Hapus catatan survei atas nama "${labelNama}" dari rekapitulasi?`, () => {
+              records = records.filter((r) => r.id !== targetId);
+              if (saveRecordsToStorage()) {
+                renderRekapTable();
+                showToast('Data survei berhasil dihapus.', 'success');
+              }
+            });
+          });
+        });
+      }
+
+      document.getElementById('search-rekap').addEventListener('input', renderRekapTable);
+      document.getElementById('filter-kategori-rekap').addEventListener('change', renderRekapTable);
+
+      // Hapus seluruh rekapitulasi dengan konfirmasi modal
+      document.getElementById('btn-clear-all').addEventListener('click', () => {
+        if (records.length === 0) {
+          showToast('Rekapitulasi sudah kosong.', 'warning');
+          return;
+        }
+        openConfirmModal('Hapus seluruh data rekapitulasi survei mustahik yang tersimpan di perangkat ini?', () => {
+          records = [];
+          if (saveRecordsToStorage()) {
+            renderRekapTable();
+            showToast('Seluruh data rekapitulasi telah dihapus.', 'success');
+          }
+        });
+      });
+
+      // Ekspor data rekapitulasi ke file CSV (kompatibel dengan Excel)
+      function exportToCsv() {
+        if (records.length === 0) {
+          showToast('Belum ada data rekapitulasi untuk diekspor ke CSV.', 'warning');
+          return;
+        }
+
+        const headers = [
+          'No',
+          'Tanggal Survei',
+          'Nama Kepala Keluarga',
+          'Wilayah (RT/RW/Dusun)',
+          'Pekerjaan',
+          'Jumlah Jiwa',
+          'Total Pemasukan Bulanan (Rp)',
+          'Total Pengeluaran Pokok Bulanan (Rp)',
+          'Rasio Kemampuan (%)',
+          'Defisit / Kekurangan Bulanan (Rp)',
+          'Kategori Mustahik',
+          'Nominal Utang (Rp)',
+          'Verifikasi Gharim',
+          'Keterangan'
+        ];
+
+        const escapeCsvCell = (val) => {
+          const str = String(val ?? '');
+          const clean = str.replace(/"/g, '""');
+          return `"${clean}"`;
+        };
+
+        const rows = records.map((r, i) => [
+          i + 1,
+          r.tanggal,
+          r.namaKk,
+          r.wilayah,
+          r.pekerjaan,
+          r.jumlahTanggungan,
+          Math.round(r.totalPemasukan || 0),
+          Math.round(r.totalPengeluaran || 0),
+          Number(r.rasioPersen || 0).toFixed(1),
+          Math.round(r.defisitBulanan || 0),
+          r.kategori,
+          Math.round(r.nominalUtang || 0),
+          r.gharimStatusText || '-',
+          r.keteranganUtang || '-'
+        ]);
+
+        // BOM UTF-8 agar karakter Indonesia terbaca baik di Microsoft Excel
+        const csvContent = '\uFEFF' + [headers, ...rows].map((row) => row.map(escapeCsvCell).join(',')).join('\r\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        const dateStamp = new Date().toISOString().slice(0, 10);
+
+        link.href = url;
+        link.setAttribute('download', `rekapitulasi-mustahik-watugede-${dateStamp}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        showToast('File CSV rekapitulasi mustahik berhasil diunduh.', 'success');
+      }
+
+      document.getElementById('btn-export-csv-top').addEventListener('click', exportToCsv);
+      document.getElementById('btn-export-csv-rekap').addEventListener('click', exportToCsv);
+
+      // Cetak / Print A4
+      function triggerPrintA4() {
+        window.print();
+      }
+
+      document.getElementById('btn-print-a4').addEventListener('click', triggerPrintA4);
+      document.getElementById('btn-print-rekap').addEventListener('click', triggerPrintA4);
+
+      // Inisialisasi awal aplikasi saat halaman dimuat
+      loadRecordsFromStorage();
+      calculateSurveyMetrics();
+      renderRekapTable();
+    })();
+  </script>
+</body>
+</html>
